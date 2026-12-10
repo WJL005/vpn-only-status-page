@@ -1,0 +1,13 @@
+[Unit]
+Description=VPN-only status page generator
+After=network-online.target
+
+[Service]
+Type=simple
+Restart=always
+RestartSec=5
+WorkingDirectory=/opt/vpn-status
+ExecStart=/usr/bin/python3 /opt/vpn-status/gen_status.py --template /opt/vpn-status/templates/index.html.tpl --output /opt/vpn-status/html/index.html
+
+[Install]
+WantedBy=multi-user.target
